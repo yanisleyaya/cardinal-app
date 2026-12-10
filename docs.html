@@ -33,6 +33,8 @@
     <a href="#mcd-texte">MCD en texte</a>
     <a href="#mld-sql">MLD et SQL</a>
     <a href="#dictionnaire">Dictionnaire de données</a>
+    <a href="#tableur">Tableur</a>
+    <a href="#mpd">MPD (modèle physique)</a>
     <a href="#import-dictionnaire">Importer un dictionnaire</a>
     <h4>Aller plus loin</h4>
     <a href="#jmerise">JMerise</a>
@@ -42,6 +44,7 @@
     <a href="#dossier">Dossier à rendre</a>
     <a href="#parametres">Paramètres</a>
     <a href="#mises-a-jour">Mises à jour</a>
+    <a href="#claude">Piloter Cardinal avec Claude</a>
     <a href="#raccourcis">Raccourcis clavier</a>
     <a href="#faq">Questions fréquentes</a>
   </aside>
@@ -128,7 +131,26 @@ Parrainer, 01 Client /filleul, 0N Client /parrain
     <img class="shot" src="img/mld-exemple.png" alt="MLD généré par Cardinal" loading="lazy">
 
     <h2 id="dictionnaire">Dictionnaire de données</h2>
-    <p>L'onglet <b>Dictionnaire</b> liste tous les attributs. Les cellules se modifient directement (nom, type, identifiant, obligatoire, unique, commentaire) et le filtre retrouve un attribut, un type ou un objet. Fichier &gt; Exporter &gt; Dictionnaire (CSV) l'ouvre dans Excel.</p>
+    <p>L'onglet <b>Dictionnaire</b> est un tableau à la façon d'un tableur : une ligne par donnée, des colonnes qu'on élargit en tirant leur bord, un tri en cliquant sur un titre, et un filtre.</p>
+    <ul>
+      <li>Les cellules se modifient directement : nom, type, identifiant, obligatoire, unique, valeur par défaut, commentaire.</li>
+      <li><b>+ Ajouter une donnée</b> : on peut écrire le dictionnaire <b>avant</b> de dessiner le MCD. Une donnée sans objet est marquée <i>à ranger</i> et reste en haut du tableau.</li>
+      <li>La colonne <b>Objet</b> range une donnée dans une entité ou une association, ou dans une <b>nouvelle entité</b> (tapez son nom puis Entrée) : l'entité apparaît dans le MCD.</li>
+      <li><b>Vers le tableur</b> copie le dictionnaire dans une feuille ; <b>Exporter CSV</b> l'ouvre dans Excel.</li>
+    </ul>
+
+    <h2 id="tableur">Tableur</h2>
+    <p>L'onglet <b>Tableur</b> contient des feuilles de calcul, enregistrées dans le fichier du modèle. Il se manie comme Excel :</p>
+    <ul>
+      <li>clic ou flèches pour se déplacer, <kbd>Maj</kbd> pour étendre la sélection, double-clic ou <kbd>F2</kbd> pour modifier, <kbd>Entrée</kbd> et <kbd>Tab</kbd> pour valider ;</li>
+      <li>formules : <code>=A1*2</code>, <code>=SOMME(B2:B10)</code>, <code>=MOYENNE(…)</code>, <code>=MIN</code>, <code>=MAX</code>, <code>=NB</code>, <code>=ARRONDI(x;2)</code>, <code>=SI(A1&gt;10;"oui";"non")</code>, <code>="Total : "&amp;C3</code> (noms anglais acceptés aussi) ;</li>
+      <li><kbd>Ctrl</kbd> <kbd>C</kbd> / <kbd>Ctrl</kbd> <kbd>V</kbd> avec Excel ou LibreOffice ; glisser le bord d'un titre de colonne pour l'élargir, double-clic pour l'ajuster ;</li>
+      <li>menu <b>Feuille</b> : renommer, importer un classeur Excel/ODS/CSV, exporter en CSV, copier le dictionnaire, supprimer ;</li>
+      <li><b>Créer les entités</b> lit la feuille comme un dictionnaire de données (colonnes Libellé, Type, Objet…) et ajoute au MCD ce qui manque.</li>
+    </ul>
+
+    <h2 id="mpd">MPD (modèle physique)</h2>
+    <p>L'onglet <b>MPD</b> montre, pour le SGBD choisi, chaque table avec les types réels de ses colonnes (<code>INT AUTO_INCREMENT</code>, <code>VARCHAR2</code>, <code>SERIAL</code>…), NULL ou NOT NULL, les contraintes nommées, les index créés d'office et ceux qu'il est conseillé d'ajouter sur les clés étrangères. Une estimation de la place occupée est calculée pour le nombre de lignes indiqué. <b>Index conseillés</b> écrit le script <code>CREATE INDEX</code> correspondant.</p>
 
     <h2 id="import-dictionnaire">Importer un dictionnaire de données</h2>
     <p>Fichier &gt; Importer &gt; <b>Dictionnaire de données (Excel, CSV)</b> crée les entités et leurs attributs à partir d'un tableau Excel, LibreOffice ou CSV. Il ne reste qu'à dessiner les associations.</p>
@@ -171,7 +193,13 @@ Parrainer, 01 Client /filleul, 0N Client /parrain
     <p>Fichier &gt; Exporter &gt; <b>Dossier complet (PDF)</b> ou <b>(Word)</b> : page de titre (nom du modèle, auteur, date), règles de gestion, MCD, dictionnaire de données, MLD (image et texte, clé primaire soulignée, clé étrangère précédée de #) et script SQL. La version Word se modifie librement : ajoutez votre nom, votre groupe ou des commentaires.</p>
 
     <h2 id="parametres">Paramètres</h2>
-    <p><kbd>Ctrl</kbd> <kbd>,</kbd> ouvre la page Paramètres : apparence (thème Papier ou Ardoise, taille de l'interface), plan de travail (grille, magnétisme, mini-carte, molette), nouveaux objets, SQL et données, fichiers et sauvegarde de secours, exports. Les réglages sont enregistrés aussitôt :</p>
+    <p><kbd>Ctrl</kbd> <kbd>,</kbd> ouvre la page Paramètres. Les réglages sont enregistrés aussitôt.</p>
+    <ul>
+      <li><b>Apparence</b> : dix thèmes (Papier, Craie, Sable, Lavande, Ardoise, Nuit, Forêt, Cardinal, Contraste élevé, ou celui du système), taille de l'interface de 80 à 150 %, <b>image de fond</b> des diagrammes (photo ou motif, avec sa visibilité).</li>
+      <li><b>Diagrammes</b> : grille, magnétisme, mini-carte, molette. <b>Modélisation</b> : identifiant automatique, type par défaut. <b>SQL et données</b> : SGBD, DROP TABLE, données de test.</li>
+      <li><b>Fichiers et mises à jour</b> : sauvegarde de secours, fichiers récents, mises à jour, pilotage par Claude. <b>Exports</b> : résolution, fond transparent.</li>
+    </ul>
+    <p>Dossier des réglages :</p>
     <table>
       <tr><th>Système</th><th>Dossier</th></tr>
       <tr><td>Windows</td><td><code>%APPDATA%\Cardinal</code></td></tr>
@@ -189,6 +217,15 @@ Parrainer, 01 Client /filleul, 0N Client /parrain
     <p>Aide &gt; <b>Rechercher des mises à jour</b> vérifie à la demande. La vérification au démarrage se désactive dans Paramètres &gt; Fichiers et sauvegarde.</p>
     <div class="callout"><p>La mise à jour en un clic existe depuis la version 3.1 : depuis une version plus ancienne, installez la 3.1 une fois depuis cette page.</p></div>
 
+    <h2 id="claude">Piloter Cardinal avec Claude</h2>
+    <p>Cardinal comprend le protocole MCP : Claude (Claude Code, Claude Desktop) peut lire et modifier le modèle ouvert, remplir le tableur ou le dictionnaire, exporter, et voir la fenêtre par des captures.</p>
+    <ol>
+      <li>Paramètres &gt; Fichiers et mises à jour : cochez <b>Pilotage par Claude</b>.</li>
+      <li>Cliquez sur <b>Copier la commande</b> et lancez-la dans un terminal (Claude Code). Pour Claude Desktop, ajoutez un serveur MCP qui lance <code>Cardinal.exe --mcp</code>.</li>
+      <li>Demandez à Claude, par exemple : « fais-moi le MCD d'une bibliothèque dans Cardinal ».</li>
+    </ol>
+    <p>Seuls les programmes de votre session peuvent se connecter (adresse locale et jeton secret). Si Cardinal n'est pas ouvert, Claude le lance.</p>
+
     <h2 id="raccourcis">Raccourcis clavier</h2>
     <p>Sur macOS, <kbd>Ctrl</kbd> devient <kbd>⌘</kbd>.</p>
     <table>
@@ -203,7 +240,7 @@ Parrainer, 01 Client /filleul, 0N Client /parrain
       <tr><td><kbd>Ctrl</kbd> <kbd>P</kbd></td><td>Aller à un objet ou lancer une commande</td></tr>
       <tr><td><kbd>Ctrl</kbd> <kbd>Maj</kbd> <kbd>F</kbd></td><td>Rechercher et remplacer</td></tr>
       <tr><td><kbd>Ctrl</kbd> <kbd>B</kbd> · <kbd>Ctrl</kbd> <kbd>J</kbd> · <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>B</kbd></td><td>Panneau Projet · Problèmes · Propriétés</td></tr>
-      <tr><td><kbd>Alt</kbd> <kbd>1</kbd> … <kbd>Alt</kbd> <kbd>5</kbd></td><td>MCD, MLD, SQL, dictionnaire, MCD texte</td></tr>
+      <tr><td><kbd>Alt</kbd> <kbd>1</kbd> … <kbd>Alt</kbd> <kbd>7</kbd></td><td>MCD, MLD, SQL, dictionnaire, MCD texte, MPD, tableur</td></tr>
       <tr><td><kbd>Ctrl</kbd> <kbd>0</kbd> · <kbd>Ctrl</kbd> <kbd>+</kbd> · <kbd>Ctrl</kbd> <kbd>-</kbd></td><td>Tout afficher · zoom</td></tr>
       <tr><td><kbd>Ctrl</kbd> <kbd>Entrée</kbd></td><td>Appliquer le MCD texte</td></tr>
       <tr><td><kbd>Ctrl</kbd> <kbd>,</kbd> · <kbd>F1</kbd></td><td>Paramètres · aide Merise</td></tr>
