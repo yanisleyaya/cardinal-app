@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — Cardinal</title>
+  <meta name="description" content="Documentation de Cardinal : installation, dessin du MCD, MCD en texte, MLD et SQL, compatibilité JMerise, raccourcis clavier.">
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="">Cardinal</a>
+    <nav class="nav">
+      <a href="index.html#fonctions">Fonctions</a>
+      <a href="index.html#jmerise">JMerise</a>
+      <a class="on" href="docs.html">Documentation</a>
+      <a href="index.html#nouveautes">Nouveautés</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="index.html#telecharger">Télécharger</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside>
+    <h4>Démarrer</h4>
+    <a href="#installation">Installation</a>
+    <a href="#premiers-pas">Premiers pas</a>
+    <h4>Modéliser</h4>
+    <a href="#mcd">Dessiner le MCD</a>
+    <a href="#mcd-texte">MCD en texte</a>
+    <a href="#mld-sql">MLD et SQL</a>
+    <a href="#dictionnaire">Dictionnaire de données</a>
+    <h4>Aller plus loin</h4>
+    <a href="#jmerise">JMerise</a>
+    <a href="#versions">Versions et migrations</a>
+    <a href="#exports">Exports</a>
+    <a href="#parametres">Paramètres</a>
+    <a href="#raccourcis">Raccourcis clavier</a>
+    <a href="#faq">Questions fréquentes</a>
+  </aside>
+
+  <article class="doc">
+    <h1>Documentation</h1>
+    <p class="intro">Tout ce qu'il faut pour concevoir une base de données avec Cardinal, du premier MCD au script SQL.</p>
+
+    <h2 id="installation">Installation</h2>
+    <table>
+      <tr><th>Système</th><th>Fichier</th><th>Installer</th></tr>
+      <tr><td>Windows 10 et 11</td><td><code>Cardinal-Setup-3.0.exe</code></td><td>Lancer l'installateur. Il ne demande pas de droits administrateur et peut associer les fichiers <code>.cardinal</code> et <code>.mcd</code>.</td></tr>
+      <tr><td>macOS 11 ou plus (bientôt)</td><td><code>Cardinal-3.0.0-macOS.dmg</code></td><td>Ouvrir l'image disque, glisser Cardinal dans Applications. Au premier lancement : clic droit sur Cardinal, puis <b>Ouvrir</b>.</td></tr>
+      <tr><td>Linux (toutes distributions)</td><td><code>Cardinal-3.0.0-x86_64.AppImage</code></td><td>Rendre le fichier exécutable (<code>chmod +x</code>), puis le lancer.</td></tr>
+      <tr><td>Debian, Ubuntu</td><td><code>cardinal_3.0.0_amd64.deb</code></td><td><code>sudo apt install ./cardinal_3.0.0_amd64.deb</code></td></tr>
+    </table>
+    <p>Sous Linux, Cardinal utilise GTK 3 pour ses boîtes de dialogue. Il est présent sur presque tous les bureaux (GNOME, KDE, Xfce…).</p>
+
+    <h2 id="premiers-pas">Premiers pas</h2>
+    <p>Au démarrage, la page <b>Accueil</b> propose de créer un modèle, d'ouvrir un fichier (<code>.cardinal</code> ou JMerise <code>.mcd</code>), d'importer un script SQL, d'écrire le MCD en texte ou d'ouvrir l'exemple.</p>
+    <img class="shot" src="img/mcd-exemple.png" alt="Le modèle d'exemple de Cardinal" loading="lazy">
+    <p>La fenêtre se lit de gauche à droite :</p>
+    <ul>
+      <li><b>Barre de commandes</b>, en haut : fichier, annuler, et les onglets <b>MCD</b>, <b>MLD</b>, <b>SQL</b>, <b>Dictionnaire</b>, <b>MCD texte</b>.</li>
+      <li><b>Panneau Projet</b>, à gauche : la liste des objets, la recherche, les règles de gestion, les versions et les outils.</li>
+      <li><b>Propriétés</b>, à droite : tout ce qui concerne l'objet sélectionné (nom, attributs, cardinalités, couleur).</li>
+      <li><b>Problèmes</b>, en bas (<kbd>Ctrl</kbd> <kbd>J</kbd>) : erreurs et conseils, mis à jour en direct.</li>
+    </ul>
+    <div class="callout"><p><kbd>Ctrl</kbd> <kbd>P</kbd> ouvre la recherche : tapez le nom d'une entité pour y aller, ou <code>&gt;</code> suivi d'une action (exporter, changer de SGBD…).</p></div>
+
+    <h2 id="mcd">Dessiner le MCD</h2>
+    <p>Choisissez un outil dans la barre au-dessus du plan, ou avec sa touche :</p>
+    <table>
+      <tr><th>Outil</th><th>Touche</th><th>Utilisation</th></tr>
+      <tr><td>Sélection</td><td><kbd>V</kbd></td><td>Glisser pour déplacer, rectangle pour sélectionner plusieurs objets, clic droit pour le menu.</td></tr>
+      <tr><td>Entité</td><td><kbd>E</kbd></td><td>Cliquer sur le plan pour placer une entité (<kbd>Maj</kbd> : en placer plusieurs). Double-clic sur le fond : nouvelle entité.</td></tr>
+      <tr><td>Association</td><td><kbd>A</kbd></td><td>Cliquer sur le plan pour placer une association.</td></tr>
+      <tr><td>Lien</td><td><kbd>L</kbd></td><td>Cliquer une entité puis une association. Entre deux entités, l'association est créée pour vous.</td></tr>
+      <tr><td>Héritage</td><td><kbd>H</kbd></td><td>Placer l'héritage, puis le relier : d'abord l'entité parente, ensuite les enfants.</td></tr>
+      <tr><td>Contrainte</td><td><kbd>C</kbd></td><td>Placer la contrainte, puis la relier aux associations concernées.</td></tr>
+      <tr><td>Note</td><td><kbd>N</kbd></td><td>Poser un commentaire sur le plan.</td></tr>
+    </table>
+    <h3>Attributs et cardinalités</h3>
+    <p>Double-cliquez sur un objet pour le renommer (<kbd>F2</kbd> aussi). Les attributs, leurs types, l'identifiant, les cardinalités, les rôles et l'identification relative se règlent dans le panneau <b>Propriétés</b>.</p>
+    <p>Pour se déplacer dans le plan : clic droit ou clic du milieu en glissant. La molette zoome ou fait défiler, au choix dans les paramètres. <kbd>Ctrl</kbd> <kbd>0</kbd> affiche tout le modèle.</p>
+
+    <h2 id="mcd-texte">MCD en texte</h2>
+    <p>L'onglet <b>MCD texte</b> décrit le modèle ligne par ligne. Modifiez le texte, puis <kbd>Ctrl</kbd> <kbd>Entrée</kbd> pour mettre à jour le dessin.</p>
+<pre><code>% Une ligne par objet, % pour un commentaire
+Client: _id_client [Compteur], nom [VARCHAR(50)] *, email [VARCHAR(255)] !
+Commande: _num_commande [Compteur], date_commande [DATE] *
+Produit: _ref_produit [VARCHAR(20)], libelle [VARCHAR(100)] *
+Particulier: date_naissance [DATE]
+Professionnel: siret [CHAR(14)]
+
+Passer, 0N Client, 11 Commande
+Contenir, 1N Commande, 0N Produit: quantite [INT]
+Parrainer, 01 Client /filleul, 0N Client /parrain
+
+/XT\ Client &lt;= Particulier, Professionnel
+(X) Passer, Parrainer</code></pre>
+    <table>
+      <tr><th>Écriture</th><th>Signification</th></tr>
+      <tr><td><code>Nom: attr, attr</code></td><td>Entité et ses attributs</td></tr>
+      <tr><td><code>_attr</code></td><td>Identifiant</td></tr>
+      <tr><td><code>*</code> · <code>!</code></td><td>Obligatoire (NOT NULL) · unique</td></tr>
+      <tr><td><code>[TYPE]</code></td><td>Type SQL, facultatif</td></tr>
+      <tr><td><code>Asso, 0N A, 11 B: attr</code></td><td>Association, cardinalités <code>01</code> <code>11</code> <code>0N</code> <code>1N</code>, attributs après les deux-points</td></tr>
+      <tr><td><code>_11 B</code></td><td>Identification relative</td></tr>
+      <tr><td><code>A /rôle</code></td><td>Rôle de la patte (indispensable pour une association réflexive)</td></tr>
+      <tr><td><code>/XT\ Parent &lt;= Enfant1, Enfant2</code></td><td>Héritage : <code>X</code>, <code>T</code>, <code>XT</code> ou rien</td></tr>
+      <tr><td><code>(I) Asso1, Asso2</code></td><td>Contrainte : <code>X</code> <code>T</code> <code>XT</code> <code>I</code> <code>S</code> <code>=</code></td></tr>
+    </table>
+
+    <h2 id="mld-sql">MLD et SQL</h2>
+    <p>Les onglets <b>MLD</b> et <b>SQL</b> sont recalculés à chaque modification du MCD, selon les règles du passage au modèle logique :</p>
+    <ul>
+      <li>chaque entité devient une table ;</li>
+      <li>une association binaire avec une patte <code>x,1</code> disparaît : la clé étrangère va du côté <code>x,1</code> ;</li>
+      <li>les autres associations deviennent des tables dont la clé réunit les clés des entités reliées ;</li>
+      <li>l'identification relative, les héritages et les CIF sont pris en compte.</li>
+    </ul>
+    <p>Le SGBD se choisit dans la vue SQL ou dans la barre d'état : MySQL, PostgreSQL, Oracle, SQL Server ou SQLite. <b>Données de test</b> génère des <code>INSERT</code> qui respectent les clés étrangères.</p>
+    <img class="shot" src="img/mld-exemple.png" alt="MLD généré par Cardinal" loading="lazy">
+
+    <h2 id="dictionnaire">Dictionnaire de données</h2>
+    <p>L'onglet <b>Dictionnaire</b> liste tous les attributs. Les cellules se modifient directement (nom, type, identifiant, obligatoire, unique, commentaire) et le filtre retrouve un attribut, un type ou un objet. Fichier &gt; Exporter &gt; Dictionnaire (CSV) l'ouvre dans Excel.</p>
+
+    <h2 id="jmerise">JMerise</h2>
+    <p><b>Ouvrir</b> : Fichier &gt; Ouvrir accepte les fichiers <code>.mcd</code> de JMerise. Entités, associations, attributs, cardinalités, rôles, identification relative, héritages, contraintes, CIF et notes sont repris.</p>
+    <p><b>Exporter</b> : Fichier &gt; Exporter &gt; Fichier JMerise (.mcd). JMerise ouvre le fichier et génère lui-même son MLD et son SQL.</p>
+    <div class="callout"><p>À l'export, les CIF deviennent des associations ordinaires : JMerise ne les marque pas comme CIF.</p></div>
+
+    <h2 id="versions">Versions et migrations</h2>
+    <p>Dans le panneau Projet, rubrique <b>Versions</b> : enregistrez une version avant de modifier le modèle. Cardinal compare ensuite la version et le modèle actuel, et écrit le script <code>ALTER TABLE</code> qui fait passer la base de l'un à l'autre.</p>
+
+    <h2 id="exports">Exports</h2>
+    <table>
+      <tr><th>Format</th><th>Où</th></tr>
+      <tr><td>Image PNG, SVG, PDF du MCD ou du MLD</td><td>Fichier &gt; Exporter, ou la barre d'outils du MLD</td></tr>
+      <tr><td>Impression</td><td>Fichier &gt; Imprimer le MCD / le MLD</td></tr>
+      <tr><td>Script SQL, MLD en HTML, dictionnaire CSV</td><td>Fichier &gt; Exporter</td></tr>
+      <tr><td>Mermaid, DBML, PlantUML, règles de gestion</td><td>Menu Générer</td></tr>
+      <tr><td>Fichier JMerise <code>.mcd</code></td><td>Fichier &gt; Exporter</td></tr>
+    </table>
+
+    <h2 id="parametres">Paramètres</h2>
+    <p><kbd>Ctrl</kbd> <kbd>,</kbd> ouvre la page Paramètres : apparence (thème Papier ou Ardoise, taille de l'interface), plan de travail (grille, magnétisme, mini-carte, molette), nouveaux objets, SQL et données, fichiers et sauvegarde de secours, exports. Les réglages sont enregistrés aussitôt :</p>
+    <table>
+      <tr><th>Système</th><th>Dossier</th></tr>
+      <tr><td>Windows</td><td><code>%APPDATA%\Cardinal</code></td></tr>
+      <tr><td>macOS</td><td><code>~/Library/Application Support/Cardinal</code></td></tr>
+      <tr><td>Linux</td><td><code>~/.config/Cardinal</code></td></tr>
+    </table>
+
+    <h2 id="raccourcis">Raccourcis clavier</h2>
+    <p>Sur macOS, <kbd>Ctrl</kbd> devient <kbd>⌘</kbd>.</p>
+    <table>
+      <tr><th>Touches</th><th>Action</th></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>N</kbd> · <kbd>Ctrl</kbd> <kbd>O</kbd></td><td>Nouveau modèle · ouvrir</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>S</kbd> · <kbd>Ctrl</kbd> <kbd>Maj</kbd> <kbd>S</kbd></td><td>Enregistrer · enregistrer sous</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>Z</kbd> · <kbd>Ctrl</kbd> <kbd>Y</kbd></td><td>Annuler · rétablir</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>C</kbd> <kbd>V</kbd> <kbd>X</kbd> <kbd>D</kbd></td><td>Copier, coller, couper, dupliquer</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>A</kbd> · <kbd>Suppr</kbd> · <kbd>F2</kbd></td><td>Tout sélectionner · supprimer · renommer</td></tr>
+      <tr><td><kbd>V</kbd> <kbd>E</kbd> <kbd>A</kbd> <kbd>L</kbd> <kbd>H</kbd> <kbd>C</kbd> <kbd>N</kbd></td><td>Outils : sélection, entité, association, lien, héritage, contrainte, note</td></tr>
+      <tr><td>Flèches (avec <kbd>Maj</kbd>)</td><td>Déplacer la sélection de 10 (50) points</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>P</kbd></td><td>Aller à un objet ou lancer une commande</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>Maj</kbd> <kbd>F</kbd></td><td>Rechercher et remplacer</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>B</kbd> · <kbd>Ctrl</kbd> <kbd>J</kbd> · <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>B</kbd></td><td>Panneau Projet · Problèmes · Propriétés</td></tr>
+      <tr><td><kbd>Alt</kbd> <kbd>1</kbd> … <kbd>Alt</kbd> <kbd>5</kbd></td><td>MCD, MLD, SQL, dictionnaire, MCD texte</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>0</kbd> · <kbd>Ctrl</kbd> <kbd>+</kbd> · <kbd>Ctrl</kbd> <kbd>-</kbd></td><td>Tout afficher · zoom</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>Entrée</kbd></td><td>Appliquer le MCD texte</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>,</kbd> · <kbd>F1</kbd></td><td>Paramètres · aide Merise</td></tr>
+    </table>
+
+    <h2 id="faq">Questions fréquentes</h2>
+    <h3>J'avais des fichiers <code>.modelo</code>.</h3>
+    <p>Cardinal s'appelait Modélo. Les fichiers <code>.modelo</code> s'ouvrent normalement, et sont enregistrés en <code>.cardinal</code>.</p>
+    <h3>macOS indique que l'application provient d'un développeur non identifié.</h3>
+    <p>Cardinal n'est pas signé par Apple. Faites un clic droit sur Cardinal dans Applications, puis <b>Ouvrir</b> : la question n'est posée qu'une fois.</p>
+    <h3>Cardinal s'est fermé sans que j'aie enregistré.</h3>
+    <p>Une sauvegarde de secours est faite régulièrement. Au lancement suivant, Cardinal propose de récupérer le travail. La fréquence se règle dans Paramètres &gt; Fichiers et sauvegarde.</p>
+    <h3>Peut-on rendre un travail à quelqu'un qui n'a pas Cardinal ?</h3>
+    <p>Oui : exportez une image ou un PDF pour la lecture, le script SQL pour la base, ou un fichier <code>.mcd</code> pour JMerise.</p>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="legal" style="margin:0;border:0;padding:0">© 2026 Cardinal · <a href="index.html">Accueil</a> · <a href="index.html#telecharger">Télécharger</a> · <a href="https://github.com/yanisleyaya/cardinal-app/issues">Signaler un problème</a></p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
