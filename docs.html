@@ -33,11 +33,15 @@
     <a href="#mcd-texte">MCD en texte</a>
     <a href="#mld-sql">MLD et SQL</a>
     <a href="#dictionnaire">Dictionnaire de données</a>
+    <a href="#import-dictionnaire">Importer un dictionnaire</a>
     <h4>Aller plus loin</h4>
     <a href="#jmerise">JMerise</a>
+    <a href="#comparer">Comparer avec un corrigé</a>
     <a href="#versions">Versions et migrations</a>
     <a href="#exports">Exports</a>
+    <a href="#dossier">Dossier à rendre</a>
     <a href="#parametres">Paramètres</a>
+    <a href="#mises-a-jour">Mises à jour</a>
     <a href="#raccourcis">Raccourcis clavier</a>
     <a href="#faq">Questions fréquentes</a>
   </aside>
@@ -49,10 +53,10 @@
     <h2 id="installation">Installation</h2>
     <table>
       <tr><th>Système</th><th>Fichier</th><th>Installer</th></tr>
-      <tr><td>Windows 10 et 11</td><td><code>Cardinal-Setup-3.0.exe</code></td><td>Lancer l'installateur. Il ne demande pas de droits administrateur et peut associer les fichiers <code>.cardinal</code> et <code>.mcd</code>.</td></tr>
-      <tr><td>macOS 11 ou plus (bientôt)</td><td><code>Cardinal-3.0.0-macOS.dmg</code></td><td>Ouvrir l'image disque, glisser Cardinal dans Applications. Au premier lancement : clic droit sur Cardinal, puis <b>Ouvrir</b>.</td></tr>
-      <tr><td>Linux (toutes distributions)</td><td><code>Cardinal-3.0.0-x86_64.AppImage</code></td><td>Rendre le fichier exécutable (<code>chmod +x</code>), puis le lancer.</td></tr>
-      <tr><td>Debian, Ubuntu</td><td><code>cardinal_3.0.0_amd64.deb</code></td><td><code>sudo apt install ./cardinal_3.0.0_amd64.deb</code></td></tr>
+      <tr><td>Windows 10 et 11</td><td><code>Cardinal-Setup.exe</code></td><td>Lancer l'installateur. Il ne demande pas de droits administrateur et peut associer les fichiers <code>.cardinal</code> et <code>.mcd</code>.</td></tr>
+      <tr><td>macOS 11 ou plus</td><td><code>Cardinal-macOS.dmg</code></td><td>Ouvrir l'image disque, glisser Cardinal dans Applications. Au premier lancement : clic droit sur Cardinal, puis <b>Ouvrir</b>.</td></tr>
+      <tr><td>Linux (toutes distributions)</td><td><code>Cardinal-x86_64.AppImage</code></td><td>Rendre le fichier exécutable (<code>chmod +x</code>), puis le lancer.</td></tr>
+      <tr><td>Debian, Ubuntu</td><td><code>cardinal_amd64.deb</code></td><td><code>sudo apt install ./cardinal_amd64.deb</code></td></tr>
     </table>
     <p>Sous Linux, Cardinal utilise GTK 3 pour ses boîtes de dialogue. Il est présent sur presque tous les bureaux (GNOME, KDE, Xfce…).</p>
 
@@ -102,7 +106,7 @@ Parrainer, 01 Client /filleul, 0N Client /parrain
     <table>
       <tr><th>Écriture</th><th>Signification</th></tr>
       <tr><td><code>Nom: attr, attr</code></td><td>Entité et ses attributs</td></tr>
-      <tr><td><code>_attr</code></td><td>Identifiant</td></tr>
+      <tr><td><code>_attr</code></td><td>Identifiant. Sans <code>_</code>, le premier attribut devient l'identifiant, sauf pour les entités enfants d'un héritage.</td></tr>
       <tr><td><code>*</code> · <code>!</code></td><td>Obligatoire (NOT NULL) · unique</td></tr>
       <tr><td><code>[TYPE]</code></td><td>Type SQL, facultatif</td></tr>
       <tr><td><code>Asso, 0N A, 11 B: attr</code></td><td>Association, cardinalités <code>01</code> <code>11</code> <code>0N</code> <code>1N</code>, attributs après les deux-points</td></tr>
@@ -126,10 +130,28 @@ Parrainer, 01 Client /filleul, 0N Client /parrain
     <h2 id="dictionnaire">Dictionnaire de données</h2>
     <p>L'onglet <b>Dictionnaire</b> liste tous les attributs. Les cellules se modifient directement (nom, type, identifiant, obligatoire, unique, commentaire) et le filtre retrouve un attribut, un type ou un objet. Fichier &gt; Exporter &gt; Dictionnaire (CSV) l'ouvre dans Excel.</p>
 
+    <h2 id="import-dictionnaire">Importer un dictionnaire de données</h2>
+    <p>Fichier &gt; Importer &gt; <b>Dictionnaire de données (Excel, CSV)</b> crée les entités et leurs attributs à partir d'un tableau Excel, LibreOffice ou CSV. Il ne reste qu'à dessiner les associations.</p>
+    <ul>
+      <li>Les colonnes sont reconnues par leur titre : <b>Libellé</b> (ou Nom, Attribut), <b>Type</b>, <b>Définition</b>, <b>Commentaire</b>.</li>
+      <li>Les entités sont repérées par une ligne qui ne contient que leur nom, suivie de leurs attributs, ou par une colonne <b>Objet</b> (ou Entité, Table).</li>
+      <li>Dans un classeur, l'onglet le plus complet est choisi. Le dictionnaire exporté par Cardinal en CSV se relit aussi.</li>
+      <li>Les types courants sont convertis (<code>auto_incr</code> → Compteur, <code>varchar(150)</code>, <code>bool</code>, <code>date</code>…). Le premier attribut d'une entité devient l'identifiant s'il est un compteur ou s'il commence par « id ».</li>
+    </ul>
+
     <h2 id="jmerise">JMerise</h2>
     <p><b>Ouvrir</b> : Fichier &gt; Ouvrir accepte les fichiers <code>.mcd</code> de JMerise. Entités, associations, attributs, cardinalités, rôles, identification relative, héritages, contraintes, CIF et notes sont repris.</p>
     <p><b>Exporter</b> : Fichier &gt; Exporter &gt; Fichier JMerise (.mcd). JMerise ouvre le fichier et génère lui-même son MLD et son SQL.</p>
-    <div class="callout"><p>À l'export, les CIF deviennent des associations ordinaires : JMerise ne les marque pas comme CIF.</p></div>
+    <div class="callout"><p>À l'export, les CIF deviennent des associations ordinaires : JMerise ne les marque pas comme CIF. Les pattes des associations réflexives sont écartées automatiquement.</p></div>
+
+    <h2 id="comparer">Comparer avec un corrigé</h2>
+    <p>Fichier &gt; <b>Comparer avec un autre modèle</b> : choisissez un corrigé (Cardinal, JMerise, script SQL ou dictionnaire Excel). Un onglet <b>Comparaison</b> s'ouvre, avec un pourcentage de ressemblance et la liste de ce qui diffère :</p>
+    <ul>
+      <li><code>−</code> ce qui manque dans votre modèle, <code>+</code> ce qui est en trop, <code>~</code> ce qui est différent ;</li>
+      <li>entités, attributs, types et identifiants ; associations, cardinalités et rôles ; héritages ;</li>
+      <li>les noms sont comparés sans tenir compte des majuscules, des accents ni des « _ ». Une entité renommée est reconnue à ses attributs, une association renommée aux entités qu'elle relie.</li>
+    </ul>
+    <p>Si le corrigé n'est qu'un dictionnaire de données, seules les entités et leurs attributs sont comparés.</p>
 
     <h2 id="versions">Versions et migrations</h2>
     <p>Dans le panneau Projet, rubrique <b>Versions</b> : enregistrez une version avant de modifier le modèle. Cardinal compare ensuite la version et le modèle actuel, et écrit le script <code>ALTER TABLE</code> qui fait passer la base de l'un à l'autre.</p>
@@ -142,7 +164,11 @@ Parrainer, 01 Client /filleul, 0N Client /parrain
       <tr><td>Script SQL, MLD en HTML, dictionnaire CSV</td><td>Fichier &gt; Exporter</td></tr>
       <tr><td>Mermaid, DBML, PlantUML, règles de gestion</td><td>Menu Générer</td></tr>
       <tr><td>Fichier JMerise <code>.mcd</code></td><td>Fichier &gt; Exporter</td></tr>
+      <tr><td>Dossier complet (PDF ou Word)</td><td>Fichier &gt; Exporter</td></tr>
     </table>
+
+    <h2 id="dossier">Dossier à rendre</h2>
+    <p>Fichier &gt; Exporter &gt; <b>Dossier complet (PDF)</b> ou <b>(Word)</b> : page de titre (nom du modèle, auteur, date), règles de gestion, MCD, dictionnaire de données, MLD (image et texte, clé primaire soulignée, clé étrangère précédée de #) et script SQL. La version Word se modifie librement : ajoutez votre nom, votre groupe ou des commentaires.</p>
 
     <h2 id="parametres">Paramètres</h2>
     <p><kbd>Ctrl</kbd> <kbd>,</kbd> ouvre la page Paramètres : apparence (thème Papier ou Ardoise, taille de l'interface), plan de travail (grille, magnétisme, mini-carte, molette), nouveaux objets, SQL et données, fichiers et sauvegarde de secours, exports. Les réglages sont enregistrés aussitôt :</p>
@@ -152,6 +178,16 @@ Parrainer, 01 Client /filleul, 0N Client /parrain
       <tr><td>macOS</td><td><code>~/Library/Application Support/Cardinal</code></td></tr>
       <tr><td>Linux</td><td><code>~/.config/Cardinal</code></td></tr>
     </table>
+
+    <h2 id="mises-a-jour">Mises à jour</h2>
+    <p>Au démarrage, Cardinal regarde s'il existe une version plus récente. Si oui, un bouton <b>Mise à jour</b> apparaît en bas de la fenêtre : un clic télécharge la nouvelle version, puis <b>Installer et redémarrer</b>.</p>
+    <ul>
+      <li>Windows : l'installation se fait toute seule et Cardinal se rouvre.</li>
+      <li>Linux (AppImage) : le fichier est remplacé et Cardinal redémarre. Avec le paquet <code>.deb</code>, la page de téléchargement s'ouvre.</li>
+      <li>macOS : l'image disque s'ouvre ; glissez Cardinal dans Applications pour remplacer l'ancienne version.</li>
+    </ul>
+    <p>Aide &gt; <b>Rechercher des mises à jour</b> vérifie à la demande. La vérification au démarrage se désactive dans Paramètres &gt; Fichiers et sauvegarde.</p>
+    <div class="callout"><p>La mise à jour en un clic existe depuis la version 3.1 : depuis une version plus ancienne, installez la 3.1 une fois depuis cette page.</p></div>
 
     <h2 id="raccourcis">Raccourcis clavier</h2>
     <p>Sur macOS, <kbd>Ctrl</kbd> devient <kbd>⌘</kbd>.</p>

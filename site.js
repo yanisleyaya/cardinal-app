@@ -2,9 +2,9 @@
 (function () {
   var base = "https://github.com/yanisleyaya/cardinal-app/releases/latest/download/";
   var files = {
-    windows: { label: "Télécharger pour Windows", file: "Cardinal-Setup-3.0.exe", other: "Aussi pour macOS et Linux" },
-    mac: { label: "macOS : bientôt disponible", file: null, other: "Disponible pour Windows et Linux" },
-    linux: { label: "Télécharger pour Linux", file: "Cardinal-3.0.0-x86_64.AppImage", other: "Aussi pour Windows et macOS" }
+    windows: { label: "Télécharger pour Windows", file: "Cardinal-Setup.exe", other: "Aussi pour macOS et Linux" },
+    mac: { label: "Télécharger pour macOS", file: "Cardinal-macOS.dmg", other: "Aussi pour Windows et Linux" },
+    linux: { label: "Télécharger pour Linux", file: "Cardinal-x86_64.AppImage", other: "Aussi pour Windows et macOS" }
   };
   var p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "").toLowerCase();
   var os = /win/.test(p) ? "windows" : /mac|iphone|ipad/.test(p) ? "mac" : /linux|x11|cros/.test(p) ? "linux" : null;
